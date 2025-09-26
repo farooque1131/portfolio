@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}
+Create Post
+{% endblock title %}
+
+{% block body %}
+<div class="container">
+  <h1>Create a New Post</h1>
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+  <div class="container" >  
+    <!-- User Input (optional if you want to set it automatically) -->
+    <div class="mb-3">
+      <label for="id_user" class="form-label">{{user.get_full_name}}</label> <!---user is request attribute used here as a variable-->
+    
+    </div>
+    <!-- Title Input -->
+    <div class="mb-3">
+      {{ created_post.title.label_tag }}
+      {{ created_post.title }}
+  </div>
+
+   <!-- Description Input -->
+   <div class="mb-3">
+    {{ created_post.description.label_tag }}
+    {{ created_post.description }}
+   </div>
+   <!-- Image upload -->
+   <div class="mb-3">
+    {{ created_post.post_image.label_tag }}
+    {{ created_post.post_image }}
+</div>
+
+  </div> 
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+{% endblock body %}

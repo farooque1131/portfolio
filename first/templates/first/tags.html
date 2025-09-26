@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container">
+    
+    <!---for loop is running in th card.html cuz we includ it here thats why we dont need to loop it if we loop here too there will be 2 loops hence 2 results -->   
+            {% include "first/card.html"%}
+
+{% endblock body %}

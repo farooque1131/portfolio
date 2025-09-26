@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block body %}
+    <h1 class="text-center">Search Results</h1> 
+        <div class="Row">
+        {% if posts %}
+            {% include "first/card.html" %}
+        {%else%}
+            <h2>No Post found.</h2>
+                <ul>
+                    <li>Please Check Your query</li>
+                    <li>Check Your Network</li>
+                </ul>
+        {%endif%}        
+        </div>
+        
+{% endblock body %}

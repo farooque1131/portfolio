@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{post.title}}{%endblock title %}
+{% block body %}<!-- Main Content -->
+<div class="container mt-4">
+  <h6><strong>Posted by User ID:</strong> {{ post.user.first_name }}</h6>
+  <br>
+  <h1 class="d-flex justify-content-center align-item-center flex-wrap">{{ post.title }}</h1>
+
+  
+
+  <div class="d-flex justify-content-center align-item-center flex-wrap">
+    {% for test in post.tag.all%}
+      <a href="{% url 'tags' test.id %}" class="btn btn-dark opacity-70 text-light m-2">#{{ test }}</a> 
+    {% endfor %}
+  </div>
+  <img src="{{ post.post_image.url }}" class="img-fluid d-block mx-auto" style="max-width: 50%; height: auto;" alt="Post Image">
+
+  <p class="fs-4">{{ post.description }}</p>
+{%if user.is_authenticated %}
+<form method="POST" >
+   {% csrf_token %}
+   {{form}}
+   <button type='submit' class='btn btn-primary'>Comment</button>
+   </form> 
+{%else%}
+<br><br>
+  <h3 >please login To comment</h3>
+{%endif%}  
+{% for comment in comments  %}
+  <div class="comments-section mt-5">
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <h6 class="card-title">{{comment.user}}</h6>
+                <p class="card-text">{{comment.comment}}</p>
+                <small class="text-muted">date</small>
+            </div>
+        </div>
+</div>
+{%endfor%}
+</div>
+{% endblock body %}
+
+ 
